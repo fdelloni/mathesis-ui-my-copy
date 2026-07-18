@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modelo 1 · Clásico Corporativo — Mathesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --background: #f3f2ef;
+    --foreground: #1f2937;
+    --brand-50: #f3f9ff;
+    --brand-100: #deeeff;
+    --brand-300: #9cc7ee;
+    --brand-700: #0a66c2;
+    --brand-800: #004182;
+    --brand-900: #002f5c;
+    --teal: #20a4b8;
+    --line: #dde3ea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background:
+      linear-gradient(180deg, #f3f2ef 0%, #f5f7fa 100%),
+      radial-gradient(circle at 0% 0%, rgba(10,102,194,.06) 0%, transparent 20%);
+    color: var(--foreground);
+    font-family: "Sora", "Segoe UI", sans-serif;
+    min-height: 100vh;
+  }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 1px 0 rgba(0,0,0,.08);
+  }
+  .topbar-inner {
+    max-width: 80rem; margin: 0 auto; height: 3.5rem;
+    display: flex; align-items: center; gap: .75rem; padding: 0 2rem;
+  }
+  .logo { display: flex; align-items: center; gap: .5rem; }
+  .logo-mark {
+    height: 2.1rem; width: 2.1rem; border-radius: .6rem;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--brand-700), var(--teal));
+    color: white; font-weight: 700; font-size: .85rem;
+  }
+  .logo p { font-size: .875rem; font-weight: 600; color: #0f172a; }
+  .search {
+    margin-left: auto; width: 100%; max-width: 28rem;
+    display: flex; align-items: center; gap: .5rem;
+    border: 1px solid #e2e8f0; background: #f8fafc;
+    border-radius: .5rem; padding: .5rem .75rem;
+  }
+  .search span { font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; }
+  .search input { border: none; outline: none; background: transparent; width: 100%; font-size: .85rem; color: #334155; font-family: inherit; }
+  nav { display: flex; align-items: center; gap: .25rem; }
+  .nav-item {
+    display: inline-flex; align-items: center; gap: .45rem;
+    border-radius: .55rem; padding: .42rem .55rem;
+    font-size: .78rem; font-weight: 600; color: #4b5563;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .nav-item:hover { background: #f2f5f9; color: #111827; }
+  .nav-item.is-active { background: #ebf4ff; color: var(--brand-700); }
+  .nav-dot { height: .5rem; width: .5rem; border-radius: 9999px; background: currentColor; opacity: .72; }
+  .session { display: flex; align-items: center; gap: .5rem; padding-left: .25rem; }
+  .session span { font-size: .72rem; font-weight: 600; color: #475569; }
+  .session button {
+    border: 1px solid #e2e8f0; border-radius: .4rem; padding: .38rem .65rem;
+    font-size: .72rem; font-weight: 600; color: #334155;
+  }
+  .session button:hover { background: #f1f5f9; }
+
+  .phrase-band {
+    background: linear-gradient(95deg, rgba(0,65,130,.96) 0%, rgba(10,102,194,.95) 45%, rgba(32,164,184,.93) 100%);
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,.18);
+  }
+  .phrase-inner {
+    max-width: 80rem; margin: 0 auto; padding: .55rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .phrase-label {
+    font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(223,240,255,.85); white-space: nowrap;
+  }
+  .phrase-stage { min-height: 1.65rem; overflow: hidden; flex: 1; display: flex; align-items: center; }
+  .phrase-text { color: white; font-size: .85rem; font-weight: 600; animation: phraseSlide 5200ms ease both; }
+  .phrase-track { width: 6rem; height: .3rem; border-radius: 9999px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .phrase-progress {
+    height: 100%; border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(223,240,255,.65) 0%, rgba(255,255,255,.72) 100%);
+    transform-origin: left center;
+    animation: phraseProgress 5200ms linear both;
+  }
+  @keyframes phraseSlide {
+    0% { opacity: 0; transform: translateX(26px) scale(.99); filter: blur(1.5px); }
+    10%, 82% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+    100% { opacity: 0; transform: translateX(-22px) scale(1.01); filter: blur(1.5px); }
+  }
+  @keyframes phraseProgress { from { width: 100%; opacity: 1; } to { width: 0%; opacity: .75; } }
+
+  main {
+    max-width: 80rem; margin: 0 auto; padding: 1.5rem 2rem;
+    display: grid; gap: 1.25rem;
+    grid-template-columns: 250px minmax(0,1fr) 290px;
+    align-items: start;
+  }
+  @media (max-width: 64rem) { main { grid-template-columns: 1fr; } nav, .session span { display: none; } }
+
+  .card {
+    border: 1px solid var(--line); border-radius: .95rem; background: white;
+    box-shadow: 0 1px 2px rgba(20,23,28,.06);
+  }
+  aside { position: sticky; top: 5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+  .cover { height: 4rem; border-radius: .95rem .95rem 0 0; background: linear-gradient(90deg, var(--brand-700), var(--teal)); }
+  .profile-body { margin-top: -2rem; padding: 0 1rem 1rem; }
+  .avatar {
+    display: flex; align-items: center; justify-content: center;
+    height: 4rem; width: 4rem; border-radius: 9999px;
+    border: 4px solid white; background: #1e293b; color: white;
+    font-size: 1.1rem; font-weight: 700;
+  }
+  .profile-body h1 { margin-top: .5rem; font-family: "Spectral", Georgia, serif; font-size: 1.25rem; color: #0f172a; }
+  .profile-body .role { font-size: .85rem; color: #475569; }
+  .profile-body .network {
+    margin-top: .5rem; font-size: .68rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--brand-700);
+  }
+  .completion { border-top: 1px solid #f1f5f9; padding: .75rem 1rem 1rem; }
+  .completion p { font-size: .72rem; color: #475569; }
+  .bar { margin-top: .5rem; height: .5rem; border-radius: 9999px; background: #e2e8f0; }
+  .bar div { height: 100%; width: 72%; border-radius: 9999px; background: var(--brand-700); }
+
+  .feed { display: flex; flex-direction: column; gap: 1rem; }
+  .composer { padding: 1rem; }
+  .composer-row { display: flex; align-items: center; gap: .75rem; }
+  .avatar-sm {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    height: 2.5rem; width: 2.5rem; border-radius: 9999px;
+    background: #1e293b; color: white; font-size: .8rem; font-weight: 700;
+  }
+  .composer-trigger {
+    width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: 9999px;
+    padding: .55rem 1rem; font-size: .85rem; color: #64748b;
+    transition: background-color 130ms ease, border-color 130ms ease;
+  }
+  .composer-trigger:hover { background: #f8fafc; border-color: #9ca3af; }
+  .tags { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tag {
+    display: inline-flex; align-items: center; border-radius: 9999px;
+    border: 1px solid #d7deea; background: #f8fbff;
+    padding: .35rem .7rem; font-size: .73rem; font-weight: 600; color: #1f4f80;
+  }
+  .suggestion {
+    margin-top: .75rem; border-radius: .5rem; background: var(--brand-50);
+    padding: .5rem .75rem; font-size: .72rem; font-weight: 500; color: #0b4f89;
+  }
+
+  .post { padding: 1.25rem; }
+  .post.own { border-color: var(--brand-300); background: linear-gradient(180deg, rgba(243,249,255,.7), white); }
+  .own-badge {
+    display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .75rem;
+    border: 1px solid var(--brand-300); background: white; border-radius: 9999px;
+    padding: .25rem .75rem; font-size: .62rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--brand-700);
+  }
+  .own-badge i { height: .38rem; width: .38rem; border-radius: 9999px; background: var(--brand-700); }
+  .post-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+  .post-head .autor { font-size: .875rem; font-weight: 600; color: #0f172a; }
+  .post-head .cargo { font-size: .75rem; color: #475569; }
+  .post-head .tiempo { margin-top: .25rem; font-size: .72rem; color: #64748b; }
+  .etiqueta {
+    flex: none; border-radius: 9999px; background: var(--brand-100);
+    padding: .25rem .75rem; font-size: .7rem; font-weight: 600; color: var(--brand-700);
+  }
+  .post-content { margin-top: .75rem; font-size: .875rem; line-height: 1.5rem; color: #334155; }
+  .post-actions { margin-top: 1rem; display: flex; gap: 1rem; font-size: .75rem; font-weight: 600; color: #64748b; }
+  .post-actions button { font-size: inherit; font-weight: inherit; color: inherit; }
+  .post-actions button:hover { color: var(--brand-700); }
+  .post-actions button.danger:hover { color: #dc2626; }
+
+  .side-card { padding: 1rem; }
+  .side-card h3 { font-family: "Spectral", Georgia, serif; font-size: 1.1rem; color: #0f172a; }
+  .side-card .desc { margin-top: .5rem; font-size: .85rem; color: #334155; }
+  .quote {
+    margin-top: .75rem; border-radius: .5rem; background: #eaf4ff;
+    padding: .75rem; font-size: .85rem; font-weight: 500; color: #0a4f8a;
+  }
+  .stamp-title { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--brand-700); }
+  .stamp-list { margin-top: .75rem; list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .stamp-list li {
+    border: 1px solid #e2e8f0; border-radius: .5rem; background: white;
+    padding: .5rem .75rem; font-size: .85rem; color: #334155;
+  }
+
+  .model-tag {
+    position: fixed; bottom: 1rem; right: 1rem; z-index: 60;
+    background: var(--brand-900); color: #dfefff;
+    border-radius: 9999px; padding: .45rem .9rem; font-size: .7rem; font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,47,92,.35);
+  }
+  .model-tag a { color: #8ecbff; margin-left: .5rem; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">ME</span>
+        <p>Mensa Empresarios</p>
+      </a>
+      <div class="search">
+        <span>Buscar</span>
+        <input type="search" placeholder="Nombre y apellido" />
+      </div>
+      <nav>
+        <a class="nav-item is-active" href="#"><span class="nav-dot"></span>Inicio</a>
+        <a class="nav-item" href="#"><span class="nav-dot"></span>Perfil</a>
+        <a class="nav-item" href="#"><span class="nav-dot"></span>Red</a>
+        <a class="nav-item" href="#"><span class="nav-dot"></span>Mensajes</a>
+        <a class="nav-item" href="#"><span class="nav-dot"></span>Notificaciones</a>
+      </nav>
+      <div class="session">
+        <span>Valentina Ruiz</span>
+        <button type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="phrase-band">
+    <div class="phrase-inner">
+      <span class="phrase-label">Red Mensa Argentina</span>
+      <div class="phrase-stage"><p class="phrase-text" id="phrase">Ideas brillantes, impacto real.</p></div>
+      <div class="phrase-track"><div class="phrase-progress" id="progress"></div></div>
+    </div>
+  </div>
+
+  <main>
+    <aside>
+      <div class="card" style="overflow:hidden">
+        <div class="cover"></div>
+        <div class="profile-body">
+          <span class="avatar">VR</span>
+          <h1>Valentina Ruiz</h1>
+          <p class="role">Directora Comercial en Grupo Austral</p>
+          <p class="network">Mensa Argentina Member Network</p>
+        </div>
+        <div class="completion">
+          <p>Perfil completado: 72%</p>
+          <div class="bar"><div></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="feed">
+      <div class="card composer">
+        <div class="composer-row">
+          <span class="avatar-sm">VR</span>
+          <button class="composer-trigger" type="button">Comparte una idea con la red Mensa Argentina...</button>
+        </div>
+        <div class="tags">
+          <span class="tag">Insight rápido</span>
+          <span class="tag">Oportunidad laboral</span>
+          <span class="tag">Conexión estratégica</span>
+        </div>
+        <p class="suggestion">Frase sugerida: “Mentes brillantes, negocios mejores”.</p>
+      </div>
+
+      <article class="card post own">
+        <div class="own-badge"><i></i>Tu publicación</div>
+        <div class="post-head">
+          <div>
+            <p class="autor">Valentina Ruiz</p>
+            <p class="cargo">Directora Comercial en Grupo Austral</p>
+            <p class="tiempo">Hace 20 minutos</p>
+          </div>
+        </div>
+        <p class="post-content">Cerramos el primer trimestre con una tesis clara: los equipos que documentan sus decisiones aprenden el doble de rápido. ¿Quién más está midiendo velocidad de aprendizaje en su organización?</p>
+        <div class="post-actions">
+          <button type="button">Recomendar</button>
+          <button type="button">Comentar</button>
+          <button type="button">Compartir</button>
+          <button type="button">Editar</button>
+          <button type="button" class="danger">Eliminar</button>
+        </div>
+      </article>
+
+      <article class="card post">
+        <div class="post-head">
+          <div>
+            <p class="autor">Sofía Rinaldi</p>
+            <p class="cargo">Directora de Innovación | Mensa Argentina</p>
+            <p class="tiempo">Hace 2 horas</p>
+          </div>
+          <span class="etiqueta">Tendencias</span>
+        </div>
+        <p class="post-content">En mercados inciertos, la ventaja competitiva está en la velocidad de aprendizaje. Estamos lanzando una mesa de trabajo para analizar IA aplicada a operaciones empresariales.</p>
+        <div class="post-actions">
+          <button type="button">Recomendar</button>
+          <button type="button">Comentar</button>
+          <button type="button">Compartir</button>
+        </div>
+      </article>
+
+      <article class="card post">
+        <div class="post-head">
+          <div>
+            <p class="autor">Esteban López</p>
+            <p class="cargo">Founder @ Nodo Andino</p>
+            <p class="tiempo">Hace 5 horas</p>
+          </div>
+          <span class="etiqueta">Networking</span>
+        </div>
+        <p class="post-content">Busco conectar con perfiles de estrategia comercial y crecimiento B2B para un proyecto regional. Si te interesa colaborar, escribime por Mensajes.</p>
+        <div class="post-actions">
+          <button type="button">Recomendar</button>
+          <button type="button">Comentar</button>
+          <button type="button">Compartir</button>
+        </div>
+      </article>
+
+      <article class="card post">
+        <div class="post-head">
+          <div>
+            <p class="autor">Lucía Ferrer</p>
+            <p class="cargo">People &amp; Culture Lead</p>
+            <p class="tiempo">Ayer</p>
+          </div>
+          <span class="etiqueta">Comunidad</span>
+        </div>
+        <p class="post-content">Cuando el talento se conecta con propósito, aparecen oportunidades que no estaban en el radar. Gran valor en la última ronda de presentaciones de la red.</p>
+        <div class="post-actions">
+          <button type="button">Recomendar</button>
+          <button type="button">Comentar</button>
+          <button type="button">Compartir</button>
+        </div>
+      </article>
+    </section>
+
+    <aside>
+      <div class="card side-card">
+        <h3>Comunidad Mensa Argentina</h3>
+        <p class="desc">Somos miembros y construimos una red para conectar talento, criterio y ejecución.</p>
+        <p class="quote">“Pensar diferente no alcanza: hay que ejecutar mejor.”</p>
+      </div>
+      <div class="card side-card">
+        <h3 class="stamp-title">Tu sello profesional</h3>
+        <ul class="stamp-list">
+          <li>Perfil claro, oportunidades más precisas.</li>
+          <li>Trayectoria visible, confianza inmediata.</li>
+          <li>Red inteligente, conexiones relevantes.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="model-tag">Modelo 1 · Clásico Corporativo<a href="index.html">← índice</a></div>
+
+  <script>
+    const lines = [
+      "Ideas brillantes, impacto real.",
+      "Donde el análisis profundo se convierte en acción.",
+      "Mentes excepcionales, resultados extraordinarios.",
+      "El talento conecta, la visión transforma.",
+      "Networking inteligente para decisiones inteligentes.",
+      "Inteligencia colectiva para desafíos complejos.",
+      "Cuando las mentes se conectan, los proyectos despegan."
+    ];
+    let i = 0;
+    const phrase = document.getElementById("phrase");
+    const progress = document.getElementById("progress");
+    setInterval(() => {
+      i = (i + 1) % lines.length;
+      phrase.textContent = lines[i];
+      phrase.style.animation = "none"; void phrase.offsetWidth;
+      phrase.style.animation = "phraseSlide 5200ms ease both";
+      progress.style.animation = "none"; void progress.offsetWidth;
+      progress.style.animation = "phraseProgress 5200ms linear both";
+    }, 5200);
+  </script>
+</body>
+</html>

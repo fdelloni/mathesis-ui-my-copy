@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modelo 4 · Panel Bento — Mathesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --background: #eef1f5;
+    --foreground: #1f2937;
+    --brand-100: #deeeff;
+    --brand-700: #0a66c2;
+    --brand-800: #004182;
+    --brand-900: #002f5c;
+    --teal: #20a4b8;
+    --line: #dde3ea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(32,164,184,.08) 0%, transparent 30%),
+      radial-gradient(circle at 0% 100%, rgba(10,102,194,.07) 0%, transparent 30%),
+      var(--background);
+    color: var(--foreground);
+    font-family: "Sora", "Segoe UI", sans-serif;
+    min-height: 100vh;
+  }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(238,241,245,.9); backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    max-width: 78rem; margin: 0 auto; height: 4rem;
+    display: flex; align-items: center; gap: .9rem; padding: 0 1.5rem;
+  }
+  .logo { display: flex; align-items: center; gap: .55rem; }
+  .logo-mark {
+    height: 2.3rem; width: 2.3rem; border-radius: .8rem;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--brand-700), var(--teal));
+    color: white; font-weight: 700; font-size: .9rem;
+  }
+  .logo p { font-size: .9rem; font-weight: 700; color: var(--brand-900); }
+  .pill-nav {
+    margin: 0 auto; display: flex; gap: .25rem;
+    background: white; border: 1px solid var(--line); border-radius: 9999px; padding: .3rem;
+    box-shadow: 0 2px 8px rgba(20,23,28,.06);
+  }
+  .pill-nav a {
+    border-radius: 9999px; padding: .45rem 1rem;
+    font-size: .76rem; font-weight: 600; color: #4b5563;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .pill-nav a:hover { background: #f2f5f9; color: #111827; }
+  .pill-nav a.is-active { background: var(--brand-700); color: white; }
+  .search {
+    display: flex; align-items: center; gap: .5rem;
+    background: white; border: 1px solid var(--line); border-radius: 9999px;
+    padding: .5rem .9rem; width: 15rem;
+  }
+  .search input { border: none; outline: none; width: 100%; font-size: .8rem; font-family: inherit; color: #334155; background: transparent; }
+  .avatar-chip {
+    display: flex; align-items: center; justify-content: center;
+    height: 2.3rem; width: 2.3rem; border-radius: 9999px;
+    background: var(--brand-900); color: white; font-size: .75rem; font-weight: 700;
+  }
+
+  main { max-width: 78rem; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+  .bento {
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .tile {
+    background: white; border: 1px solid var(--line); border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(20,23,28,.06);
+    padding: 1.3rem;
+  }
+  @media (max-width: 60rem) { .bento > * { grid-column: span 12 !important; } .pill-nav { display: none; } }
+
+  .tile-hero {
+    grid-column: span 8;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem;
+    color: white; border: none;
+    background:
+      radial-gradient(circle at 90% -20%, rgba(32,164,184,.55) 0%, transparent 55%),
+      linear-gradient(110deg, var(--brand-900) 0%, var(--brand-800) 45%, var(--brand-700) 100%);
+  }
+  .tile-hero .kicker { font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(222,238,255,.75); }
+  .tile-hero h1 { margin-top: .5rem; font-family: "Spectral", Georgia, serif; font-size: 1.7rem; line-height: 1.3; max-width: 30rem; min-height: 4.2rem; }
+  .tile-hero h1 span { display: inline-block; animation: fadeUp 460ms ease both; }
+  .hero-foot { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .hero-foot .chip {
+    border: 1px solid rgba(255,255,255,.35); border-radius: 9999px;
+    padding: .35rem .8rem; font-size: .7rem; font-weight: 600; color: #eaf4ff;
+    background: rgba(255,255,255,.08);
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  .tile-profile { grid-column: span 4; display: flex; flex-direction: column; }
+  .tile-profile .top { display: flex; align-items: center; gap: .8rem; }
+  .avatar {
+    display: flex; align-items: center; justify-content: center;
+    height: 3.4rem; width: 3.4rem; border-radius: 1rem;
+    background: linear-gradient(135deg, var(--brand-700), var(--teal));
+    color: white; font-size: 1rem; font-weight: 700;
+  }
+  .tile-profile h2 { font-family: "Spectral", Georgia, serif; font-size: 1.15rem; color: #0f172a; }
+  .tile-profile .role { font-size: .78rem; color: #475569; }
+  .tile-profile .network { margin-top: .9rem; font-size: .64rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--brand-700); }
+  .completion { margin-top: auto; padding-top: 1rem; }
+  .completion .row { display: flex; justify-content: space-between; font-size: .72rem; color: #475569; }
+  .completion .row b { color: var(--brand-800); }
+  .bar { margin-top: .45rem; height: .55rem; border-radius: 9999px; background: #e8edf3; }
+  .bar div { height: 100%; width: 72%; border-radius: 9999px; background: linear-gradient(90deg, var(--brand-700), var(--teal)); }
+
+  .tile-composer { grid-column: span 8; }
+  .composer-row { display: flex; align-items: center; gap: .75rem; }
+  .composer-trigger {
+    width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: 1rem;
+    padding: .8rem 1.1rem; font-size: .85rem; color: #64748b; background: #f8fafc;
+    transition: background-color 130ms ease, border-color 130ms ease;
+  }
+  .composer-trigger:hover { background: white; border-color: var(--brand-700); }
+  .tags { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tag {
+    border-radius: .7rem; border: 1px solid #d7deea; background: #f8fbff;
+    padding: .4rem .75rem; font-size: .72rem; font-weight: 600; color: #1f4f80;
+  }
+  .suggestion { margin-top: .8rem; border-radius: .8rem; background: #f3f9ff; padding: .55rem .8rem; font-size: .72rem; font-weight: 500; color: #0b4f89; }
+
+  .tile-stamp { grid-column: span 4; background: linear-gradient(180deg, #f8fbff, white); }
+  .tile-stamp h3 { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--brand-700); }
+  .tile-stamp ul { margin-top: .8rem; list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+  .tile-stamp li {
+    border: 1px solid var(--line); border-radius: .8rem; background: white;
+    padding: .55rem .8rem; font-size: .78rem; color: #334155;
+  }
+
+  .post { grid-column: span 4; display: flex; flex-direction: column; }
+  .post.own { border: 1.5px solid var(--brand-700); background: linear-gradient(180deg, #f3f9ff, white); }
+  .post-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .mini-avatar {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    height: 2.4rem; width: 2.4rem; border-radius: .8rem;
+    background: var(--brand-900); color: white; font-size: .72rem; font-weight: 700;
+  }
+  .post.own .mini-avatar { background: linear-gradient(135deg, var(--brand-700), var(--teal)); }
+  .etiqueta { border-radius: 9999px; background: var(--brand-100); padding: .28rem .7rem; font-size: .66rem; font-weight: 700; color: var(--brand-700); }
+  .post .autor { margin-top: .8rem; font-size: .86rem; font-weight: 600; color: #0f172a; }
+  .post .cargo { font-size: .72rem; color: #64748b; }
+  .post .contenido { margin-top: .7rem; font-size: .82rem; line-height: 1.55; color: #334155; flex: 1; }
+  .post .foot { margin-top: 1rem; display: flex; align-items: center; gap: .9rem; border-top: 1px solid #eef2f6; padding-top: .8rem; }
+  .post .foot .tiempo { font-size: .68rem; color: #94a3b8; margin-right: auto; }
+  .post .foot button { font-size: .7rem; font-weight: 600; color: #64748b; }
+  .post .foot button:hover { color: var(--brand-700); }
+  .post .foot button.danger:hover { color: #dc2626; }
+
+  .tile-community { grid-column: span 12; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .tile-community h3 { font-family: "Spectral", Georgia, serif; font-size: 1.15rem; color: #0f172a; }
+  .tile-community p { font-size: .82rem; color: #475467; max-width: 26rem; }
+  .tile-community .quote {
+    margin-left: auto; border-radius: 1rem; background: #eaf4ff;
+    padding: .8rem 1.1rem; font-size: .85rem; font-weight: 500; color: #0a4f8a;
+  }
+
+  .model-tag {
+    position: fixed; bottom: 1rem; right: 1rem; z-index: 60;
+    background: var(--brand-900); color: #dfefff;
+    border-radius: 9999px; padding: .45rem .9rem; font-size: .7rem; font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,47,92,.35);
+  }
+  .model-tag a { color: #8ecbff; margin-left: .5rem; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">ME</span>
+        <p>Mensa Empresarios</p>
+      </a>
+      <div class="pill-nav">
+        <a class="is-active" href="#">Inicio</a>
+        <a href="#">Perfil</a>
+        <a href="#">Red</a>
+        <a href="#">Mensajes</a>
+        <a href="#">Notificaciones</a>
+      </div>
+      <div class="search"><input type="search" placeholder="Buscar: nombre y apellido" /></div>
+      <span class="avatar-chip">VR</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="bento">
+      <section class="tile tile-hero">
+        <div>
+          <p class="kicker">Red Mensa Argentina · Feed empresarial</p>
+          <h1><span id="phrase">Somos miembros de Mensa Argentina, y esta red también piensa en grande.</span></h1>
+        </div>
+        <div class="hero-foot">
+          <span class="chip">Insight rápido</span>
+          <span class="chip">Oportunidad laboral</span>
+          <span class="chip">Conexión estratégica</span>
+        </div>
+      </section>
+
+      <section class="tile tile-profile">
+        <div class="top">
+          <span class="avatar">VR</span>
+          <div>
+            <h2>Valentina Ruiz</h2>
+            <p class="role">Directora Comercial en Grupo Austral</p>
+          </div>
+        </div>
+        <p class="network">Mensa Argentina Member Network</p>
+        <div class="completion">
+          <div class="row"><span>Perfil completado</span><b>72%</b></div>
+          <div class="bar"><div></div></div>
+        </div>
+      </section>
+
+      <section class="tile tile-composer">
+        <div class="composer-row">
+          <span class="mini-avatar">VR</span>
+          <button class="composer-trigger" type="button">Comparte una idea con la red Mensa Argentina...</button>
+        </div>
+        <div class="tags">
+          <span class="tag">Insight rápido</span>
+          <span class="tag">Oportunidad laboral</span>
+          <span class="tag">Conexión estratégica</span>
+        </div>
+        <p class="suggestion">Frase sugerida: “Mentes brillantes, negocios mejores”.</p>
+      </section>
+
+      <section class="tile tile-stamp">
+        <h3>Tu sello profesional</h3>
+        <ul>
+          <li>Perfil claro, oportunidades más precisas.</li>
+          <li>Trayectoria visible, confianza inmediata.</li>
+          <li>Red inteligente, conexiones relevantes.</li>
+        </ul>
+      </section>
+
+      <article class="tile post own">
+        <div class="post-top">
+          <span class="mini-avatar">VR</span>
+          <span class="etiqueta">Tu publicación</span>
+        </div>
+        <p class="autor">Valentina Ruiz</p>
+        <p class="cargo">Directora Comercial en Grupo Austral</p>
+        <p class="contenido">Cerramos el primer trimestre con una tesis clara: los equipos que documentan sus decisiones aprenden el doble de rápido. ¿Quién más mide velocidad de aprendizaje?</p>
+        <div class="foot">
+          <span class="tiempo">Hace 20 min</span>
+          <button type="button">Recomendar</button>
+          <button type="button">Editar</button>
+          <button type="button" class="danger">Eliminar</button>
+        </div>
+      </article>
+
+      <article class="tile post">
+        <div class="post-top">
+          <span class="mini-avatar">SR</span>
+          <span class="etiqueta">Tendencias</span>
+        </div>
+        <p class="autor">Sofía Rinaldi</p>
+        <p class="cargo">Directora de Innovación | Mensa Argentina</p>
+        <p class="contenido">En mercados inciertos, la ventaja competitiva está en la velocidad de aprendizaje. Estamos lanzando una mesa de trabajo para analizar IA aplicada a operaciones empresariales.</p>
+        <div class="foot">
+          <span class="tiempo">Hace 2 horas</span>
+          <button type="button">Recomendar</button>
+          <button type="button">Comentar</button>
+          <button type="button">Compartir</button>
+        </div>
+      </article>
+
+      <article class="tile post">
+        <div class="post-top">
+          <span class="mini-avatar">EL</span>
+          <span class="etiqueta">Networking</span>
+        </div>
+        <p class="autor">Esteban López</p>
+        <p class="cargo">Founder @ Nodo Andino</p>
+        <p class="contenido">Busco conectar con perfiles de estrategia comercial y crecimiento B2B para un proyecto regional. Si te interesa colaborar, escribime por Mensajes.</p>
+        <div class="foot">
+          <span class="tiempo">Hace 5 horas</span>
+          <button type="button">Recomendar</button>
+          <button type="button">Comentar</button>
+          <button type="button">Compartir</button>
+        </div>
+      </article>
+
+      <article class="tile post" style="grid-column: span 12;">
+        <div class="post-top">
+          <span class="mini-avatar">LF</span>
+          <span class="etiqueta">Comunidad</span>
+        </div>
+        <p class="autor">Lucía Ferrer</p>
+        <p class="cargo">People &amp; Culture Lead</p>
+        <p class="contenido">Cuando el talento se conecta con propósito, aparecen oportunidades que no estaban en el radar. Gran valor en la última ronda de presentaciones de la red.</p>
+        <div class="foot">
+          <span class="tiempo">Ayer</span>
+          <button type="button">Recomendar</button>
+          <button type="button">Comentar</button>
+          <button type="button">Compartir</button>
+        </div>
+      </article>
+
+      <section class="tile tile-community">
+        <div>
+          <h3>Comunidad Mensa Argentina</h3>
+          <p>Somos miembros y construimos una red para conectar talento, criterio y ejecución.</p>
+        </div>
+        <p class="quote">“Pensar diferente no alcanza: hay que ejecutar mejor.”</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="model-tag">Modelo 4 · Panel Bento<a href="index.html">← índice</a></div>
+
+  <script>
+    const lines = [
+      "Somos miembros de Mensa Argentina, y esta red también piensa en grande.",
+      "Innovar juntos es crecer más rápido.",
+      "Pensamiento crítico para negocios que avanzan.",
+      "Tu perfil profesional, tu mejor carta de presentación.",
+      "Ideas brillantes, impacto real."
+    ];
+    let i = 0;
+    const phrase = document.getElementById("phrase");
+    setInterval(() => {
+      i = (i + 1) % lines.length;
+      phrase.textContent = lines[i];
+      phrase.style.animation = "none"; void phrase.offsetWidth;
+      phrase.style.animation = "fadeUp 460ms ease both";
+    }, 5200);
+  </script>
+</body>
+</html>

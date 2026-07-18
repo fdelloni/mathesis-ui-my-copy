@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mathesis · 5 Modelos de UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --background: #f3f2ef;
+    --foreground: #1f2937;
+    --brand-100: #deeeff;
+    --brand-700: #0a66c2;
+    --brand-800: #004182;
+    --brand-900: #002f5c;
+    --teal: #20a4b8;
+    --line: #dde3ea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background:
+      linear-gradient(180deg, #f3f2ef 0%, #f5f7fa 100%);
+    color: var(--foreground);
+    font-family: "Sora", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+  }
+  .wrap { max-width: 60rem; margin: 0 auto; }
+  header h1 {
+    font-family: "Spectral", Georgia, serif;
+    font-size: 2rem;
+    color: var(--brand-900);
+  }
+  header p { margin-top: .5rem; font-size: .9rem; color: #475467; max-width: 46rem; }
+  .band {
+    margin-top: 1.25rem;
+    border-radius: .8rem;
+    padding: .8rem 1.1rem;
+    color: #eaf4ff;
+    font-size: .85rem;
+    font-weight: 600;
+    background: linear-gradient(95deg, rgba(0,65,130,.96) 0%, rgba(10,102,194,.95) 45%, rgba(32,164,184,.93) 100%);
+  }
+  .grid { margin-top: 2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: .95rem;
+    background: white;
+    box-shadow: 0 1px 2px rgba(20,23,28,.06);
+    padding: 1.2rem;
+    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+  }
+  a.card:hover { transform: translateY(-2px); border-color: var(--brand-700); box-shadow: 0 8px 20px rgba(10,102,194,.12); }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 2rem; width: 2rem; border-radius: 9999px;
+    background: var(--brand-100); color: var(--brand-800);
+    font-weight: 700; font-size: .85rem;
+  }
+  a.card h2 { margin-top: .8rem; font-size: 1.02rem; color: #0f172a; }
+  a.card p { margin-top: .45rem; font-size: .8rem; line-height: 1.5; color: #52606d; }
+  .chip {
+    display: inline-block; margin-top: .8rem;
+    border: 1px solid #d7deea; background: #f8fbff; color: #1f4f80;
+    border-radius: 9999px; padding: .3rem .7rem; font-size: .68rem; font-weight: 600;
+  }
+  footer { margin-top: 2.5rem; font-size: .75rem; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mathesis · Mensa Empresarios — 5 modelos de UI</h1>
+    <p>Cinco variantes del feed empresarial construidas sobre la misma base: paleta institucional (azules #0a66c2 / #004182 / #002f5c, acento #20a4b8, fondo #f3f2ef), tipografías Sora + Spectral, y los mismos conceptos: topbar con búsqueda, banda de frases, perfil con progreso, composer con etiquetas, feed y sello profesional.</p>
+    <div class="band">Ideas brillantes, impacto real. — Somos miembros de Mensa Argentina, y esta red también piensa en grande.</div>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="modelo-1-clasico.html">
+      <span class="num">1</span>
+      <h2>Clásico Corporativo</h2>
+      <p>Evolución pulida del diseño actual: tres columnas, tarjetas blancas, banda de frases con gradiente y jerarquía tipo red profesional.</p>
+      <span class="chip">3 columnas · familiar</span>
+    </a>
+    <a class="card" href="modelo-2-nocturno.html">
+      <span class="num">2</span>
+      <h2>Ejecutivo Nocturno</h2>
+      <p>Modo oscuro sobre azul marino derivado de la marca (#002f5c). Misma estructura y lógica, con acentos luminosos azul/teal.</p>
+      <span class="chip">dark mode · premium</span>
+    </a>
+    <a class="card" href="modelo-3-editorial.html">
+      <span class="num">3</span>
+      <h2>Editorial Minimal</h2>
+      <p>Una sola columna centrada, titulares en Spectral, divisores finos en lugar de tarjetas pesadas. El contenido como protagonista.</p>
+      <span class="chip">1 columna · lectura</span>
+    </a>
+    <a class="card" href="modelo-4-bento.html">
+      <span class="num">4</span>
+      <h2>Panel Bento</h2>
+      <p>El feed como tablero: mosaico de tarjetas redondeadas con perfil, métricas, frase destacada, composer y publicaciones en grilla.</p>
+      <span class="chip">bento grid · dashboard</span>
+    </a>
+    <a class="card" href="modelo-5-rail.html">
+      <span class="num">5</span>
+      <h2>App Rail</h2>
+      <p>Navegación vertical tipo aplicación en un rail izquierdo, feed compacto de alta densidad y columna de comunidad a la derecha.</p>
+      <span class="chip">rail lateral · compacto</span>
+    </a>
+  </main>
+
+  <footer>Todos los modelos son HTML autocontenidos: se abren directo en el navegador, sin dependencias del proyecto.</footer>
+</div>
+</body>
+</html>

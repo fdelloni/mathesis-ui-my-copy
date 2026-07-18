@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modelo 5 · App Rail — Mathesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --background: #f3f2ef;
+    --foreground: #1f2937;
+    --brand-100: #deeeff;
+    --brand-700: #0a66c2;
+    --brand-800: #004182;
+    --brand-900: #002f5c;
+    --teal: #20a4b8;
+    --line: #dde3ea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, #f3f2ef 0%, #f5f7fa 100%);
+    color: var(--foreground);
+    font-family: "Sora", "Segoe UI", sans-serif;
+    min-height: 100vh;
+  }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  .shell { display: flex; min-height: 100vh; }
+
+  /* ── Rail de navegación vertical ───────────────────────────── */
+  .rail {
+    position: sticky; top: 0; align-self: flex-start;
+    height: 100vh; width: 15rem; flex: none;
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, var(--brand-900) 0%, var(--brand-800) 100%);
+    color: #dfefff; padding: 1.2rem .9rem;
+  }
+  .rail .logo { display: flex; align-items: center; gap: .6rem; padding: .3rem .5rem 1.1rem; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .logo-mark {
+    height: 2.2rem; width: 2.2rem; border-radius: .65rem; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--brand-700), var(--teal));
+    color: white; font-weight: 700; font-size: .85rem;
+  }
+  .rail .logo b { font-size: .85rem; line-height: 1.25; }
+  .rail nav { margin-top: 1rem; display: flex; flex-direction: column; gap: .25rem; }
+  .rail-item {
+    display: flex; align-items: center; gap: .7rem;
+    border-radius: .65rem; padding: .6rem .7rem;
+    font-size: .8rem; font-weight: 600; color: rgba(223,239,255,.72);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .rail-item:hover { background: rgba(255,255,255,.08); color: white; }
+  .rail-item.is-active { background: rgba(255,255,255,.14); color: white; box-shadow: inset 3px 0 0 var(--teal); }
+  .rail-ico {
+    height: 1.7rem; width: 1.7rem; flex: none; border-radius: .5rem;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.1); font-size: .72rem; font-weight: 700;
+  }
+  .rail-item.is-active .rail-ico { background: var(--teal); color: #04222b; }
+  .rail .phrase {
+    margin-top: 1.4rem; border-radius: .8rem; padding: .8rem .9rem;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  }
+  .rail .phrase small { font-size: .58rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(223,239,255,.6); }
+  .rail .phrase p { margin-top: .4rem; font-family: "Spectral", Georgia, serif; font-size: .86rem; line-height: 1.45; color: #eaf4ff; animation: fadeUp 460ms ease both; }
+  .rail .user {
+    margin-top: auto; display: flex; align-items: center; gap: .6rem;
+    border-top: 1px solid rgba(255,255,255,.14); padding-top: 1rem;
+  }
+  .rail .user .avatar-sm { background: var(--teal); color: #04222b; }
+  .rail .user div p { font-size: .78rem; font-weight: 600; color: white; }
+  .rail .user div small { font-size: .64rem; color: rgba(223,239,255,.65); }
+  .rail .user button { margin-left: auto; font-size: .62rem; font-weight: 700; color: rgba(223,239,255,.7); border: 1px solid rgba(255,255,255,.25); border-radius: .45rem; padding: .3rem .5rem; }
+  .rail .user button:hover { background: rgba(255,255,255,.1); color: white; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── Contenido ─────────────────────────────────────────────── */
+  .content { flex: 1; min-width: 0; padding: 1.4rem 1.8rem 3rem; }
+  .content-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .content-head h1 { font-family: "Spectral", Georgia, serif; font-size: 1.35rem; color: var(--brand-900); }
+  .content-head .sub { font-size: .74rem; color: #64748b; }
+  .search {
+    margin-left: auto; display: flex; align-items: center; gap: .5rem;
+    background: white; border: 1px solid var(--line); border-radius: .6rem;
+    padding: .5rem .8rem; width: 100%; max-width: 20rem;
+  }
+  .search span { font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; }
+  .search input { border: none; outline: none; width: 100%; font-size: .8rem; font-family: inherit; color: #334155; background: transparent; }
+
+  .columns {
+    margin-top: 1.2rem;
+    display: grid; gap: 1.1rem;
+    grid-template-columns: minmax(0,1fr) 280px;
+    align-items: start;
+  }
+  @media (max-width: 62rem) { .columns { grid-template-columns: 1fr; } .rail { width: 4.6rem; } .rail .logo b, .rail-item span.lbl, .rail .phrase, .rail .user div, .rail .user button { display: none; } }
+
+  .card {
+    background: white; border: 1px solid var(--line); border-radius: .8rem;
+    box-shadow: 0 1px 2px rgba(20,23,28,.06);
+  }
+  .feed { display: flex; flex-direction: column; gap: .8rem; }
+
+  .composer { padding: .9rem 1rem; display: flex; align-items: center; gap: .7rem; }
+  .avatar-sm {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    height: 2.3rem; width: 2.3rem; border-radius: 9999px;
+    background: #1e293b; color: white; font-size: .72rem; font-weight: 700;
+  }
+  .composer-trigger {
+    flex: 1; text-align: left; border: 1px solid #cbd5e1; border-radius: .6rem;
+    padding: .55rem .9rem; font-size: .8rem; color: #64748b;
+    transition: border-color 130ms ease, background-color 130ms ease;
+  }
+  .composer-trigger:hover { background: #f8fafc; border-color: var(--brand-700); }
+  .publish {
+    flex: none; border-radius: .6rem; background: var(--brand-700); color: white;
+    padding: .55rem 1rem; font-size: .74rem; font-weight: 700;
+  }
+  .publish:hover { background: var(--brand-800); }
+
+  .quick-tags { display: flex; gap: .45rem; flex-wrap: wrap; }
+  .tag {
+    border-radius: .5rem; border: 1px solid #d7deea; background: #f8fbff;
+    padding: .32rem .65rem; font-size: .68rem; font-weight: 600; color: #1f4f80;
+  }
+
+  .post { padding: .95rem 1.1rem; display: flex; gap: .8rem; }
+  .post.own { border-left: 3px solid var(--teal); background: linear-gradient(90deg, #f3fbfd 0%, white 30%); }
+  .post-body { flex: 1; min-width: 0; }
+  .post-meta { display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap; }
+  .autor { font-size: .82rem; font-weight: 600; color: #0f172a; }
+  .cargo { font-size: .7rem; color: #64748b; }
+  .tiempo { font-size: .66rem; color: #94a3b8; }
+  .etiqueta {
+    margin-left: auto; flex: none; border-radius: .45rem; background: var(--brand-100);
+    padding: .22rem .55rem; font-size: .62rem; font-weight: 700; color: var(--brand-700);
+  }
+  .etiqueta.own-tag { background: #d7f2f6; color: #0b6472; }
+  .contenido { margin-top: .45rem; font-size: .8rem; line-height: 1.5; color: #334155; }
+  .acciones { margin-top: .6rem; display: flex; gap: .9rem; }
+  .acciones button { font-size: .68rem; font-weight: 600; color: #64748b; }
+  .acciones button:hover { color: var(--brand-700); }
+  .acciones button.danger:hover { color: #dc2626; }
+
+  .side { display: flex; flex-direction: column; gap: .9rem; position: sticky; top: 1.4rem; }
+  .side-card { padding: 1rem 1.1rem; }
+  .profile-strip { display: flex; align-items: center; gap: .7rem; }
+  .profile-strip .avatar-lg {
+    display: flex; align-items: center; justify-content: center;
+    height: 2.9rem; width: 2.9rem; border-radius: .8rem;
+    background: linear-gradient(135deg, var(--brand-700), var(--teal));
+    color: white; font-size: .85rem; font-weight: 700;
+  }
+  .profile-strip h2 { font-size: .9rem; font-weight: 600; color: #0f172a; }
+  .profile-strip p { font-size: .7rem; color: #64748b; }
+  .completion { margin-top: .8rem; }
+  .completion p { font-size: .66rem; color: #64748b; display: flex; justify-content: space-between; }
+  .completion b { color: var(--brand-800); }
+  .bar { margin-top: .35rem; height: .4rem; border-radius: 9999px; background: #e8edf3; }
+  .bar div { height: 100%; width: 72%; border-radius: 9999px; background: linear-gradient(90deg, var(--brand-700), var(--teal)); }
+  .network-note { margin-top: .7rem; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-700); }
+
+  .side-card h3 { font-family: "Spectral", Georgia, serif; font-size: 1rem; color: #0f172a; }
+  .side-card .desc { margin-top: .4rem; font-size: .76rem; color: #475467; line-height: 1.5; }
+  .quote { margin-top: .6rem; border-radius: .6rem; background: #eaf4ff; padding: .6rem .75rem; font-size: .76rem; font-weight: 500; color: #0a4f8a; }
+  .stamp-title { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--brand-700); }
+  .stamp-list { margin-top: .6rem; list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+  .stamp-list li { border: 1px solid var(--line); border-radius: .55rem; padding: .45rem .65rem; font-size: .74rem; color: #334155; }
+
+  .model-tag {
+    position: fixed; bottom: 1rem; right: 1rem; z-index: 60;
+    background: var(--brand-900); color: #dfefff;
+    border-radius: 9999px; padding: .45rem .9rem; font-size: .7rem; font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,47,92,.35);
+  }
+  .model-tag a { color: #8ecbff; margin-left: .5rem; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="logo">
+      <span class="logo-mark">ME</span>
+      <b>Mensa<br/>Empresarios</b>
+    </div>
+    <nav>
+      <a class="rail-item is-active" href="#"><span class="rail-ico">In</span><span class="lbl">Inicio</span></a>
+      <a class="rail-item" href="#"><span class="rail-ico">Pf</span><span class="lbl">Perfil</span></a>
+      <a class="rail-item" href="#"><span class="rail-ico">Rd</span><span class="lbl">Red</span></a>
+      <a class="rail-item" href="#"><span class="rail-ico">Ms</span><span class="lbl">Mensajes</span></a>
+      <a class="rail-item" href="#"><span class="rail-ico">Nt</span><span class="lbl">Notificaciones</span></a>
+    </nav>
+    <div class="phrase">
+      <small>Red Mensa Argentina</small>
+      <p id="phrase">“El talento conecta, la visión transforma.”</p>
+    </div>
+    <div class="user">
+      <span class="avatar-sm">VR</span>
+      <div>
+        <p>Valentina Ruiz</p>
+        <small>Grupo Austral</small>
+      </div>
+      <button type="button">Salir</button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <div class="content-head">
+      <div>
+        <h1>Feed empresarial</h1>
+        <p class="sub">Inicio · Red de miembros Mensa Argentina</p>
+      </div>
+      <div class="search">
+        <span>Buscar</span>
+        <input type="search" placeholder="Nombre y apellido" />
+      </div>
+    </div>
+
+    <div class="columns">
+      <section class="feed">
+        <div class="card composer">
+          <span class="avatar-sm">VR</span>
+          <button class="composer-trigger" type="button">Comparte una idea con la red Mensa Argentina...</button>
+          <button class="publish" type="button">Publicar</button>
+        </div>
+        <div class="quick-tags">
+          <span class="tag">Insight rápido</span>
+          <span class="tag">Oportunidad laboral</span>
+          <span class="tag">Conexión estratégica</span>
+          <span class="tag">Frase sugerida: “Mentes brillantes, negocios mejores”</span>
+        </div>
+
+        <article class="card post own">
+          <span class="avatar-sm">VR</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="autor">Valentina Ruiz</span>
+              <span class="cargo">Directora Comercial en Grupo Austral</span>
+              <span class="tiempo">Hace 20 min</span>
+              <span class="etiqueta own-tag">Tu publicación</span>
+            </div>
+            <p class="contenido">Cerramos el primer trimestre con una tesis clara: los equipos que documentan sus decisiones aprenden el doble de rápido. ¿Quién más está midiendo velocidad de aprendizaje en su organización?</p>
+            <div class="acciones">
+              <button type="button">Recomendar</button>
+              <button type="button">Comentar</button>
+              <button type="button">Compartir</button>
+              <button type="button">Editar</button>
+              <button type="button" class="danger">Eliminar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post">
+          <span class="avatar-sm">SR</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="autor">Sofía Rinaldi</span>
+              <span class="cargo">Directora de Innovación | Mensa Argentina</span>
+              <span class="tiempo">Hace 2 horas</span>
+              <span class="etiqueta">Tendencias</span>
+            </div>
+            <p class="contenido">En mercados inciertos, la ventaja competitiva está en la velocidad de aprendizaje. Estamos lanzando una mesa de trabajo para analizar IA aplicada a operaciones empresariales.</p>
+            <div class="acciones">
+              <button type="button">Recomendar</button>
+              <button type="button">Comentar</button>
+              <button type="button">Compartir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post">
+          <span class="avatar-sm">EL</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="autor">Esteban López</span>
+              <span class="cargo">Founder @ Nodo Andino</span>
+              <span class="tiempo">Hace 5 horas</span>
+              <span class="etiqueta">Networking</span>
+            </div>
+            <p class="contenido">Busco conectar con perfiles de estrategia comercial y crecimiento B2B para un proyecto regional. Si te interesa colaborar, escribime por Mensajes.</p>
+            <div class="acciones">
+              <button type="button">Recomendar</button>
+              <button type="button">Comentar</button>
+              <button type="button">Compartir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post">
+          <span class="avatar-sm">LF</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="autor">Lucía Ferrer</span>
+              <span class="cargo">People &amp; Culture Lead</span>
+              <span class="tiempo">Ayer</span>
+              <span class="etiqueta">Comunidad</span>
+            </div>
+            <p class="contenido">Cuando el talento se conecta con propósito, aparecen oportunidades que no estaban en el radar. Gran valor en la última ronda de presentaciones de la red.</p>
+            <div class="acciones">
+              <button type="button">Recomendar</button>
+              <button type="button">Comentar</button>
+              <button type="button">Compartir</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="side">
+        <div class="card side-card">
+          <div class="profile-strip">
+            <span class="avatar-lg">VR</span>
+            <div>
+              <h2>Valentina Ruiz</h2>
+              <p>Directora Comercial en Grupo Austral</p>
+            </div>
+          </div>
+          <div class="completion">
+            <p><span>Perfil completado</span><b>72%</b></p>
+            <div class="bar"><div></div></div>
+          </div>
+          <p class="network-note">Mensa Argentina Member Network</p>
+        </div>
+
+        <div class="card side-card">
+          <h3>Comunidad Mensa Argentina</h3>
+          <p class="desc">Somos miembros y construimos una red para conectar talento, criterio y ejecución.</p>
+          <p class="quote">“Pensar diferente no alcanza: hay que ejecutar mejor.”</p>
+        </div>
+
+        <div class="card side-card">
+          <h3 class="stamp-title">Tu sello profesional</h3>
+          <ul class="stamp-list">
+            <li>Perfil claro, oportunidades más precisas.</li>
+            <li>Trayectoria visible, confianza inmediata.</li>
+            <li>Red inteligente, conexiones relevantes.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="model-tag">Modelo 5 · App Rail<a href="index.html">← índice</a></div>
+
+<script>
+  const lines = [
+    "“El talento conecta, la visión transforma.”",
+    "“Networking inteligente para decisiones inteligentes.”",
+    "“Mentes excepcionales, resultados extraordinarios.”",
+    "“Inteligencia colectiva para desafíos complejos.”",
+    "“Cuando las mentes se conectan, los proyectos despegan.”"
+  ];
+  let i = 0;
+  const phrase = document.getElementById("phrase");
+  setInterval(() => {
+    i = (i + 1) % lines.length;
+    phrase.textContent = lines[i];
+    phrase.style.animation = "none"; void phrase.offsetWidth;
+    phrase.style.animation = "fadeUp 460ms ease both";
+  }, 5200);
+</script>
+</body>
+</html>
